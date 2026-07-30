@@ -1,0 +1,3329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <meta
+    name="theme-color"
+    content="#050b14"
+  />
+
+  <meta
+    name="description"
+    content="LCM–GCF Arena by Hulagpos Tutorials"
+  />
+
+  <title>LCM–GCF Arena | Hulagpos Tutorials</title>
+
+  <style>
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&display=swap");
+
+    :root {
+      --bg: #050b14;
+      --panel: rgba(12, 24, 42, 0.88);
+      --panel-2: rgba(17, 34, 57, 0.88);
+      --line: rgba(255, 255, 255, 0.11);
+      --text: #f8fbff;
+      --muted: #9fb0c7;
+      --yellow: #ffd84a;
+      --yellow-2: #ffb800;
+      --cyan: #55e7ff;
+      --green: #61e89b;
+      --red: #ff6b76;
+      --orange: #ff9f43;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "Inter", sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(85, 231, 255, 0.13), transparent 25%),
+        radial-gradient(circle at 86% 4%, rgba(255, 216, 74, 0.16), transparent 27%),
+        radial-gradient(circle at 50% 90%, rgba(101, 80, 255, 0.12), transparent 30%),
+        linear-gradient(145deg, #040811 0%, #081321 52%, #050b14 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .35;
+      background-image:
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+
+    button, input, select { font: inherit; }
+
+    button { -webkit-tap-highlight-color: transparent; }
+
+    .app {
+      width: min(1180px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 28px 0 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      padding: 26px 4px 24px;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: #171300;
+      font-size: .76rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 25px rgba(255, 216, 74, .18);
+    }
+
+    .brand-pill.ghost {
+      color: var(--text);
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 900px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: clamp(2.25rem, 7vw, 5.7rem);
+      line-height: .92;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    .hero-highlight { color: var(--yellow); }
+
+    .subtitle {
+      max-width: 760px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: clamp(.98rem, 2vw, 1.12rem);
+      line-height: 1.7;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(15, 30, 51, .94), rgba(7, 17, 31, .94));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .setup-card { padding: clamp(20px, 4vw, 34px); }
+
+    .section-kicker {
+      margin-bottom: 9px;
+      color: var(--yellow);
+      font-size: .75rem;
+      font-weight: 900;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .section-title-row {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.4rem, 3vw, 2.05rem);
+      letter-spacing: -.035em;
+    }
+
+    .muted {
+      margin: 7px 0 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: .94rem;
+    }
+
+    .selected-count {
+      flex: 0 0 auto;
+      padding: 9px 13px;
+      border: 1px solid rgba(255,216,74,.28);
+      border-radius: 999px;
+      color: var(--yellow);
+      background: rgba(255,216,74,.08);
+      font-size: .82rem;
+      font-weight: 900;
+    }
+
+    .mode-toolbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .text-btn {
+      border: 0;
+      padding: 8px 0;
+      color: var(--cyan);
+      background: transparent;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+    }
+
+    .mode-card {
+      position: relative;
+      min-height: 134px;
+      padding: 18px;
+      text-align: left;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.035);
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255,216,74,.42);
+      background: rgba(255,216,74,.055);
+    }
+
+    .mode-card.active {
+      border-color: var(--yellow);
+      background: linear-gradient(145deg, rgba(255,216,74,.17), rgba(255,184,0,.06));
+      box-shadow: inset 0 0 0 1px rgba(255,216,74,.2);
+    }
+
+    .mode-icon {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      color: #111;
+      background: var(--yellow);
+      font-weight: 900;
+    }
+
+    .mode-title {
+      display: block;
+      font-weight: 900;
+      margin-bottom: 5px;
+    }
+
+    .mode-desc {
+      display: block;
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.45;
+    }
+
+    .checkmark {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 23px;
+      height: 23px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      color: transparent;
+      font-size: .78rem;
+      font-weight: 900;
+    }
+
+    .mode-card.active .checkmark {
+      color: #111;
+      border-color: var(--yellow);
+      background: var(--yellow);
+    }
+
+    .divider {
+      height: 1px;
+      margin: 28px 0;
+      background: var(--line);
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field label,
+    .field-label {
+      display: block;
+      margin-bottom: 8px;
+      color: #dce7f7;
+      font-size: .82rem;
+      font-weight: 800;
+    }
+
+    .field select,
+    .field input[type="number"] {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 13px;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      outline: none;
+      background: rgba(255,255,255,.055);
+    }
+
+    .field select:focus,
+    .field input:focus {
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 3px rgba(255,216,74,.1);
+    }
+
+    select option { color: #111; }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      padding: 5px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.035);
+    }
+
+    .segmented.three { grid-template-columns: repeat(3, 1fr); }
+
+    .segment {
+      min-height: 38px;
+      padding: 7px 9px;
+      border: 0;
+      border-radius: 10px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      font-size: .82rem;
+      font-weight: 800;
+    }
+
+    .segment.active {
+      color: #111;
+      background: var(--yellow);
+    }
+
+    .time-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .time-fields.hidden { display: none; }
+
+    .primary-btn,
+    .secondary-btn,
+    .danger-btn {
+      min-height: 50px;
+      border-radius: 14px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 900;
+      transition: .18s ease;
+    }
+
+    .primary-btn {
+      padding: 0 22px;
+      color: #151000;
+      background: linear-gradient(135deg, var(--yellow), var(--yellow-2));
+      box-shadow: 0 12px 28px rgba(255,184,0,.22);
+    }
+
+    .primary-btn:hover { transform: translateY(-2px); }
+
+    .primary-btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .secondary-btn {
+      padding: 0 18px;
+      color: var(--text);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.055);
+    }
+
+    .danger-btn {
+      padding: 0 18px;
+      color: #fff;
+      border: 1px solid rgba(255,107,118,.28);
+      background: rgba(255,107,118,.12);
+    }
+
+    .start-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-top: 27px;
+    }
+
+    .rule-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .rule-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 14px rgba(255,107,118,.8);
+    }
+
+    .hidden { display: none !important; }
+
+    /* GAME */
+    .game-shell {
+      display: grid;
+      gap: 18px;
+    }
+
+    .hud {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(4, .8fr);
+      gap: 10px;
+    }
+
+    .hud-card {
+      min-height: 82px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(12,24,42,.82);
+      box-shadow: 0 14px 40px rgba(0,0,0,.2);
+    }
+
+    .hud-label {
+      display: block;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .hud-value {
+      display: block;
+      margin-top: 6px;
+      font-size: 1.2rem;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hud-value.yellow { color: var(--yellow); }
+    .hud-value.red { color: var(--red); }
+    .hud-value.green { color: var(--green); }
+
+    .progress-track {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255,255,255,.07);
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--yellow), var(--cyan));
+      transition: width .25s ease;
+    }
+
+    .question-card {
+      padding: clamp(22px, 5vw, 44px);
+    }
+
+    .question-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .question-type {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--yellow);
+      font-size: .78rem;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .attempt-badge {
+      padding: 8px 11px;
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255,255,255,.055);
+      font-size: .78rem;
+      font-weight: 800;
+    }
+
+    .prompt {
+      margin: 0;
+      text-align: center;
+      font-size: clamp(1.35rem, 4vw, 2.35rem);
+      line-height: 1.35;
+      letter-spacing: -.035em;
+    }
+
+    .number-display {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 25px 0 30px;
+    }
+
+    .number-chip {
+      min-width: 90px;
+      padding: 17px 22px;
+      text-align: center;
+      color: #171300;
+      border-radius: 16px;
+      background: var(--yellow);
+      font-family: "Archivo Black", sans-serif;
+      font-size: clamp(1.45rem, 5vw, 2.5rem);
+      box-shadow: 0 12px 30px rgba(255,216,74,.16);
+    }
+
+    .answer-area {
+      width: min(600px, 100%);
+      margin: 0 auto;
+    }
+
+    .answer-input {
+      width: 100%;
+      min-height: 61px;
+      padding: 0 18px;
+      text-align: center;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      outline: none;
+      background: rgba(255,255,255,.055);
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .answer-input:focus {
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 4px rgba(255,216,74,.1);
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    .choice-btn {
+      min-height: 58px;
+      padding: 12px;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: rgba(255,255,255,.045);
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 1.02rem;
+    }
+
+    .choice-btn:hover {
+      border-color: rgba(255,216,74,.45);
+      background: rgba(255,216,74,.07);
+    }
+
+    .choice-btn.selected {
+      color: #171300;
+      border-color: var(--yellow);
+      background: var(--yellow);
+    }
+
+    .action-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .feedback {
+      width: min(760px, 100%);
+      margin: 22px auto 0;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: rgba(255,255,255,.035);
+    }
+
+    .feedback.correct {
+      border-color: rgba(97,232,155,.32);
+      background: rgba(97,232,155,.08);
+    }
+
+    .feedback.wrong {
+      border-color: rgba(255,107,118,.32);
+      background: rgba(255,107,118,.08);
+    }
+
+    .feedback-title {
+      margin: 0 0 7px;
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .feedback.correct .feedback-title { color: var(--green); }
+    .feedback.wrong .feedback-title { color: var(--red); }
+
+    .feedback-text {
+      margin: 0;
+      color: #d7e2f0;
+      line-height: 1.65;
+      font-size: .92rem;
+    }
+
+    .solution {
+      margin-top: 13px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+      color: #dce8f7;
+      line-height: 1.7;
+      font-size: .93rem;
+    }
+
+    .solution strong { color: var(--yellow); }
+
+    .game-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* MODAL */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: rgba(1,5,10,.78);
+      backdrop-filter: blur(10px);
+    }
+
+    .modal-card {
+      width: min(620px, 100%);
+      max-height: min(90vh, 780px);
+      overflow-y: auto;
+      padding: clamp(22px, 5vw, 38px);
+      border: 1px solid var(--line);
+      border-radius: 25px;
+      background: linear-gradient(145deg, #10213a, #07111f);
+      box-shadow: var(--shadow);
+    }
+
+    .modal-icon {
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      color: #151000;
+      background: var(--yellow);
+      font-family: "Archivo Black", sans-serif;
+      font-size: 1.75rem;
+    }
+
+    .modal h3 {
+      margin: 0;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      letter-spacing: -.045em;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+      margin: 23px 0;
+    }
+
+    .summary-item {
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: rgba(255,255,255,.04);
+    }
+
+    .summary-item span:first-child {
+      display: block;
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .summary-item span:last-child {
+      display: block;
+      margin-top: 6px;
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .mode-grid { grid-template-columns: repeat(2, 1fr); }
+      .settings-grid { grid-template-columns: repeat(2, 1fr); }
+      .hud { grid-template-columns: repeat(2, 1fr); }
+      .hud-card:first-child { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 620px) {
+      .app { width: min(100% - 18px, 1180px); padding-top: 14px; }
+      .hero { padding-inline: 4px; }
+      .mode-grid { grid-template-columns: 1fr; }
+      .mode-card { min-height: 114px; }
+      .settings-grid { grid-template-columns: 1fr; }
+      .start-row, .game-footer { align-items: stretch; flex-direction: column; }
+      .start-row .primary-btn { width: 100%; }
+      .choices { grid-template-columns: 1fr; }
+      .action-row { flex-direction: column; }
+      .action-row button { width: 100%; }
+      .question-topline { align-items: flex-start; flex-direction: column; }
+      .hud { grid-template-columns: repeat(2, 1fr); }
+      .hud-card { min-height: 74px; padding: 12px; }
+      .number-chip { min-width: 76px; }
+    }
+
+
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+  <header class="hero">
+    <div class="brand-row">
+      <span class="brand-pill">HULAGPOS TUTORIALS</span>
+      <span class="brand-pill ghost">NUMBER THEORY SYSTEM</span>
+    </div>
+
+    <h1>
+      LCM–GCF
+      <span class="hero-highlight">Arena</span>
+    </h1>
+
+    <p class="subtitle">
+      Master factors, multiples, prime factorization, greatest common factor,
+      least common multiple, and real-world applications—from fundamentals to
+      UPCAT-style problems.
+    </p>
+  </header>
+
+  <main>
+    <!-- SETUP SCREEN -->
+    <section id="setupScreen" class="card setup-card">
+      <div class="section-kicker">Setup</div>
+
+      <div class="section-title-row">
+        <div>
+          <h2>Pumili ng Bakbakan</h2>
+
+          <p class="muted">
+            Choose one or more modes. Questions rotate across all selected
+            modes.
+          </p>
+        </div>
+
+        <div id="selectedCount" class="selected-count">
+          6 selected
+        </div>
+      </div>
+
+      <div class="mode-toolbar">
+        <button id="selectAllBtn" class="text-btn" type="button">
+          Select all
+        </button>
+
+        <button id="clearAllBtn" class="text-btn" type="button">
+          Clear all
+        </button>
+      </div>
+
+      <div id="modeGrid" class="mode-grid">
+        <button class="mode-card active" data-mode="factors" type="button">
+          <span class="checkmark">✓</span>
+          <span class="mode-icon">F</span>
+          <span class="mode-title">Factors &amp; Multiples</span>
+
+          <span class="mode-desc">
+            Identify factors, factor pairs, and common multiples.
+          </span>
+        </button>
+
+        <button class="mode-card active" data-mode="prime" type="button">
+          <span class="checkmark">✓</span>
+          <span class="mode-icon">P</span>
+          <span class="mode-title">Prime Factorization</span>
+
+          <span class="mode-desc">
+            Break numbers into products of prime factors.
+          </span>
+        </button>
+
+        <button class="mode-card active" data-mode="gcf" type="button">
+          <span class="checkmark">✓</span>
+          <span class="mode-icon">G</span>
+          <span class="mode-title">Find the GCF</span>
+
+          <span class="mode-desc">
+            Solve using listing or prime factorization.
+          </span>
+        </button>
+
+        <button class="mode-card active" data-mode="lcm" type="button">
+          <span class="checkmark">✓</span>
+          <span class="mode-icon">L</span>
+          <span class="mode-title">Find the LCM</span>
+
+          <span class="mode-desc">
+            Find the first common multiple efficiently.
+          </span>
+        </button>
+
+        <button class="mode-card active" data-mode="both" type="button">
+          <span class="checkmark">✓</span>
+          <span class="mode-icon">×</span>
+          <span class="mode-title">GCF + LCM</span>
+
+          <span class="mode-desc">
+            Find both values for the same set of numbers.
+          </span>
+        </button>
+
+        <button class="mode-card active" data-mode="word" type="button">
+          <span class="checkmark">✓</span>
+          <span class="mode-icon">W</span>
+          <span class="mode-title">Word Problems</span>
+
+          <span class="mode-desc">
+            Grouping, schedules, cycles, packaging, and events.
+          </span>
+        </button>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- SETTINGS -->
+      <div class="settings-grid">
+        <div class="field">
+          <label for="difficulty">
+            Difficulty
+          </label>
+
+          <select id="difficulty">
+            <option value="basic">
+              Basic
+            </option>
+
+            <option value="mixed" selected>
+              Mixed
+            </option>
+
+            <option value="hard">
+              Hard
+            </option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="numberCount">
+            Numbers per problem
+          </label>
+
+          <select id="numberCount">
+            <option value="2" selected>
+              2 numbers
+            </option>
+
+            <option value="3">
+              3 numbers
+            </option>
+
+            <option value="surprise">
+              Surprise: 2 or 3
+            </option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="questionCount">
+            Round length
+          </label>
+
+          <select id="questionCount">
+            <option value="10">
+              10 questions
+            </option>
+
+            <option value="20" selected>
+              20 questions
+            </option>
+
+            <option value="30">
+              30 questions
+            </option>
+
+            <option value="unli">
+              Unli
+            </option>
+          </select>
+        </div>
+
+        <!-- ANSWER STYLE -->
+        <div class="field">
+          <span class="field-label">
+            Answer style
+          </span>
+
+          <div class="segmented" id="answerStyleGroup">
+            <button
+              class="segment"
+              type="button"
+              data-value="input"
+            >
+              Type
+            </button>
+
+            <button
+              class="segment active"
+              type="button"
+              data-value="choice"
+            >
+              Choices
+            </button>
+          </div>
+        </div>
+
+        <!-- TIMER -->
+        <div class="field">
+          <span class="field-label">
+            Timer
+          </span>
+
+          <div class="segmented three" id="timerModeGroup">
+            <button
+              class="segment active"
+              type="button"
+              data-value="untimed"
+            >
+              Untimed
+            </button>
+
+            <button
+              class="segment"
+              type="button"
+              data-value="global"
+            >
+              Round
+            </button>
+
+            <button
+              class="segment"
+              type="button"
+              data-value="perQuestion"
+            >
+              Per Q
+            </button>
+          </div>
+        </div>
+
+        <!-- TIMER SETTINGS -->
+        <div id="timerSettings" class="field hidden">
+          <label id="timerLabel">
+            Round time
+          </label>
+
+          <div class="time-fields">
+            <input
+              id="minutesInput"
+              type="number"
+              min="0"
+              max="120"
+              value="5"
+              aria-label="Minutes"
+              placeholder="Minutes"
+            />
+
+            <input
+              id="secondsInput"
+              type="number"
+              min="0"
+              max="59"
+              value="0"
+              aria-label="Seconds"
+              placeholder="Seconds"
+            />
+          </div>
+        </div>
+
+        <!-- SOLUTIONS -->
+        <div class="field">
+          <span class="field-label">
+            Solutions
+          </span>
+
+          <div class="segmented" id="solutionModeGroup">
+            <button
+              class="segment active"
+              type="button"
+              data-value="after"
+            >
+              After answer
+            </button>
+
+            <button
+              class="segment"
+              type="button"
+              data-value="end"
+            >
+              End only
+            </button>
+          </div>
+        </div>
+
+        <!-- NUMBER RANGE -->
+        <div class="field">
+          <span class="field-label">
+            Number range
+          </span>
+
+          <div class="segmented three" id="rangeGroup">
+            <button
+              class="segment"
+              type="button"
+              data-value="small"
+            >
+              2–30
+            </button>
+
+            <button
+              class="segment active"
+              type="button"
+              data-value="medium"
+            >
+              2–80
+            </button>
+
+            <button
+              class="segment"
+              type="button"
+              data-value="large"
+            >
+              2–150
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="start-row">
+        <div class="rule-note">
+          <span class="rule-dot"></span>
+
+          <span>
+            Two consecutive wrong answers end the round.
+          </span>
+        </div>
+
+        <button id="startBtn" class="primary-btn" type="button">
+          BAKBAKAN NA
+        </button>
+      </div>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="game-shell hidden">
+      <div class="hud">
+        <div class="hud-card">
+          <span class="hud-label">
+            Current mode
+          </span>
+
+          <span id="hudMode" class="hud-value yellow">
+            Find the GCF
+          </span>
+        </div>
+
+        <div class="hud-card">
+          <span class="hud-label">
+            Question
+          </span>
+
+          <span id="hudQuestion" class="hud-value">
+            1 / 20
+          </span>
+        </div>
+
+        <div class="hud-card">
+          <span class="hud-label">
+            Score
+          </span>
+
+          <span id="hudScore" class="hud-value green">
+            0
+          </span>
+        </div>
+
+        <div class="hud-card">
+          <span class="hud-label">
+            Streak
+          </span>
+
+          <span id="hudStreak" class="hud-value">
+            0
+          </span>
+        </div>
+
+        <div class="hud-card">
+          <span class="hud-label">
+            Time
+          </span>
+
+          <span id="hudTime" class="hud-value">
+            —
+          </span>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <article class="card question-card">
+        <div class="question-topline">
+          <div id="questionType" class="question-type">
+            NUMBER THEORY · GCF
+          </div>
+
+          <div id="attemptBadge" class="attempt-badge">
+            First attempt
+          </div>
+        </div>
+
+        <h2 id="prompt" class="prompt">
+          Find the greatest common factor.
+        </h2>
+
+        <div id="numberDisplay" class="number-display"></div>
+
+        <div class="answer-area">
+          <input
+            id="answerInput"
+            class="answer-input hidden"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            placeholder="Type your answer"
+          />
+
+          <div id="choices" class="choices"></div>
+        </div>
+
+        <div class="action-row">
+          <button id="checkBtn" class="primary-btn" type="button">
+            Check answer
+          </button>
+
+          <button
+            id="nextBtn"
+            class="primary-btn hidden"
+            type="button"
+          >
+            Next question
+          </button>
+
+          <button
+            id="showSolutionBtn"
+            class="secondary-btn"
+            type="button"
+          >
+            Show solution
+          </button>
+        </div>
+
+        <div id="feedback" class="feedback hidden">
+          <h3 id="feedbackTitle" class="feedback-title"></h3>
+
+          <p id="feedbackText" class="feedback-text"></p>
+
+          <div id="solutionBox" class="solution hidden"></div>
+        </div>
+      </article>
+
+      <div class="game-footer">
+        <button id="quitBtn" class="danger-btn" type="button">
+          Quit round
+        </button>
+
+        <button id="skipBtn" class="secondary-btn" type="button">
+          Skip question
+        </button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- RESULT MODAL -->
+<div id="resultModal" class="modal hidden">
+  <div class="modal-card">
+    <div id="modalIcon" class="modal-icon">
+      ★
+    </div>
+
+    <div class="section-kicker">
+      Round ended
+    </div>
+
+    <h3 id="resultTitle">
+      Bakbakan complete!
+    </h3>
+
+    <p id="resultMessage" class="muted">
+      Here is your performance summary.
+    </p>
+
+    <div class="summary-grid">
+      <div class="summary-item">
+        <span>Score</span>
+        <span id="sumScore">0</span>
+      </div>
+
+      <div class="summary-item">
+        <span>Accuracy</span>
+        <span id="sumAccuracy">0%</span>
+      </div>
+
+      <div class="summary-item">
+        <span>Best streak</span>
+        <span id="sumStreak">0</span>
+      </div>
+
+      <div class="summary-item">
+        <span>Answered</span>
+        <span id="sumAnswered">0</span>
+      </div>
+    </div>
+
+    <div
+      id="finalSolutionSummary"
+      class="solution hidden"
+    ></div>
+
+    <div class="modal-actions">
+      <button id="playAgainBtn" class="primary-btn" type="button">
+        Play again
+      </button>
+
+      <button id="backSetupBtn" class="secondary-btn" type="button">
+        Change setup
+      </button>
+    </div>
+  </div>
+</div>
+
+
+  <script>
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+const state = {
+  selectedModes: new Set([
+    "factors",
+    "prime",
+    "gcf",
+    "lcm",
+    "both",
+    "word"
+  ]),
+  answerStyle: "choice",
+  timerMode: "untimed",
+  solutionMode: "after",
+  range: "medium",
+  questionCount: 20,
+  difficulty: "mixed",
+  numberCount: "2",
+  currentQuestion: null,
+  questionNumber: 0,
+  score: 0,
+  correct: 0,
+  wrong: 0,
+  answered: 0,
+  streak: 0,
+  bestStreak: 0,
+  consecutiveErrors: 0,
+  selectedChoice: null,
+  locked: false,
+  timerId: null,
+  timeRemaining: 0,
+  attempt: 1,
+  history: [],
+  roundEnded: false
+};
+
+const modeNames = {
+  factors: "Factors & Multiples",
+  prime: "Prime Factorization",
+  gcf: "Find the GCF",
+  lcm: "Find the LCM",
+  both: "GCF + LCM",
+  word: "Word Problems"
+};
+
+const continuousDivisionNote = `
+  <br><br>
+  <strong>Alternative Method — Continuous Division:</strong><br>
+  Left Factors' Product [Common to All] = GCF;<br>
+  Left Factors[Maxed] × Bottoms = LCM
+`;
+
+function randint(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function choice(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function shuffle(arr) {
+  const copy = [...arr];
+
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+
+  return copy;
+}
+
+function gcd(a, b) {
+  a = Math.abs(a);
+  b = Math.abs(b);
+
+  while (b) {
+    [a, b] = [b, a % b];
+  }
+
+  return a;
+}
+
+function gcdMany(nums) {
+  return nums.reduce((acc, n) => gcd(acc, n));
+}
+
+function lcm(a, b) {
+  return Math.abs(a * b) / gcd(a, b);
+}
+
+function lcmMany(nums) {
+  return nums.reduce((acc, n) => lcm(acc, n), 1);
+}
+
+function divisors(n) {
+  const result = [];
+
+  for (let i = 1; i <= Math.sqrt(n); i++) {
+    if (n % i === 0) {
+      result.push(i);
+
+      if (i !== n / i) {
+        result.push(n / i);
+      }
+    }
+  }
+
+  return result.sort((a, b) => a - b);
+}
+
+function primeFactors(n) {
+  const factors = [];
+  let d = 2;
+  let x = n;
+
+  while (d * d <= x) {
+    while (x % d === 0) {
+      factors.push(d);
+      x /= d;
+    }
+
+    d++;
+  }
+
+  if (x > 1) {
+    factors.push(x);
+  }
+
+  return factors;
+}
+
+function factorMap(n) {
+  const map = {};
+
+  primeFactors(n).forEach((p) => {
+    map[p] = (map[p] || 0) + 1;
+  });
+
+  return map;
+}
+
+function formatPrimeFactors(n) {
+  const map = factorMap(n);
+
+  return Object.entries(map)
+    .map(([p, e]) => {
+      return e === 1 ? p : `${p}^${e}`;
+    })
+    .join(" × ");
+}
+
+function formatFactorList(n) {
+  return divisors(n).join(", ");
+}
+
+function getRangeMax() {
+  if (state.range === "small") {
+    return 30;
+  }
+
+  if (state.range === "large") {
+    return 150;
+  }
+
+  return 80;
+}
+
+function getCount() {
+  if (state.numberCount === "surprise") {
+    return randint(2, 3);
+  }
+
+  return Number(state.numberCount);
+}
+
+function buildRelatedNumbers(count, kind) {
+  const max = getRangeMax();
+  const difficulty = state.difficulty;
+
+  let baseMax =
+    difficulty === "basic"
+      ? 10
+      : difficulty === "hard"
+        ? 24
+        : 16;
+
+  if (state.range === "small") {
+    baseMax = Math.min(baseMax, 10);
+  }
+
+  for (let attempt = 0; attempt < 200; attempt++) {
+    const nums = [];
+
+    if (kind === "gcf") {
+      const common = randint(2, baseMax);
+
+      for (let i = 0; i < count; i++) {
+        nums.push(
+          common *
+            randint(
+              2,
+              Math.max(3, Math.floor(max / common))
+            )
+        );
+      }
+
+      if (
+        Math.max(...nums) <= max &&
+        gcdMany(nums) > 1 &&
+        new Set(nums).size === nums.length
+      ) {
+        return nums;
+      }
+    } else {
+      for (let i = 0; i < count; i++) {
+        nums.push(randint(2, max));
+      }
+
+      const answer = lcmMany(nums);
+
+      const cap =
+        difficulty === "hard"
+          ? 20000
+          : difficulty === "mixed"
+            ? 6000
+            : 1200;
+
+      if (
+        answer <= cap &&
+        new Set(nums).size === nums.length
+      ) {
+        return nums;
+      }
+    }
+  }
+
+  return count === 3
+    ? [12, 18, 24]
+    : [12, 18];
+}
+
+function generateQuestion() {
+  const mode = choice([...state.selectedModes]);
+  let q;
+
+  if (mode === "factors") {
+    q = generateFactorsQuestion();
+  }
+
+  if (mode === "prime") {
+    q = generatePrimeQuestion();
+  }
+
+  if (mode === "gcf") {
+    q = generateGcfQuestion();
+  }
+
+  if (mode === "lcm") {
+    q = generateLcmQuestion();
+  }
+
+  if (mode === "both") {
+    q = generateBothQuestion();
+  }
+
+  if (mode === "word") {
+    q = generateWordQuestion();
+  }
+
+  q.mode = mode;
+  q.choices = createChoices(q);
+
+  return q;
+}
+
+function generateFactorsQuestion() {
+  const max = getRangeMax();
+
+  const subtype = choice([
+    "listFactors",
+    "factorCount",
+    "isFactor",
+    "commonFactor"
+  ]);
+
+  let n;
+  let nums;
+  let answer;
+  let prompt;
+  let solution;
+  let display = [];
+
+  if (subtype === "listFactors") {
+    n = randint(8, max);
+    answer = formatFactorList(n);
+    prompt = `List all positive factors of ${n}.`;
+
+    solution =
+      `Check every factor pair of ${n}. ` +
+      `The positive factors are <strong>${answer}</strong>.`;
+
+    display = [n];
+
+    return {
+      subtype,
+      prompt,
+      display,
+      answer,
+      answerType: "list",
+      solution
+    };
+  }
+
+  if (subtype === "factorCount") {
+    n = randint(8, max);
+    answer = divisors(n).length;
+
+    const pf = formatPrimeFactors(n);
+
+    prompt = `How many positive factors does ${n} have?`;
+
+    solution =
+      `${n} = ${pf}. ` +
+      `Add 1 to each exponent, then multiply. ` +
+      `Therefore, ${n} has ` +
+      `<strong>${answer}</strong> positive factors.`;
+
+    display = [n];
+
+    return {
+      subtype,
+      prompt,
+      display,
+      answer,
+      answerType: "number",
+      solution
+    };
+  }
+
+  if (subtype === "isFactor") {
+    n = randint(12, max);
+
+    const candidate = randint(
+      2,
+      Math.min(20, n)
+    );
+
+    answer =
+      n % candidate === 0
+        ? "yes"
+        : "no";
+
+    prompt =
+      `Is ${candidate} a factor of ${n}? ` +
+      `Type yes or no.`;
+
+    solution =
+      n % candidate === 0
+        ? `${n} ÷ ${candidate} = ${n / candidate}, ` +
+          `a whole number. So <strong>yes</strong>, ` +
+          `${candidate} is a factor.`
+        : `${n} ÷ ${candidate} is not a whole number. ` +
+          `So <strong>no</strong>, ${candidate} is not a factor.`;
+
+    display = [candidate, n];
+
+    return {
+      subtype,
+      prompt,
+      display,
+      answer,
+      answerType: "yesno",
+      solution
+    };
+  }
+
+  nums = buildRelatedNumbers(2, "gcf");
+
+  answer = formatFactorList(
+    gcdMany(nums)
+  );
+
+  prompt =
+    `List all common factors of ` +
+    `${nums[0]} and ${nums[1]}.`;
+
+  solution =
+    `The GCF is ${gcdMany(nums)}, so every factor ` +
+    `of ${gcdMany(nums)} is common to both numbers: ` +
+    `<strong>${answer}</strong>.`;
+
+  return {
+    subtype,
+    prompt,
+    display: nums,
+    answer,
+    answerType: "list",
+    solution
+  };
+}
+
+function generatePrimeQuestion() {
+  const max = getRangeMax();
+  let n = randint(8, max);
+
+  while (primeFactors(n).length === 1) {
+    n = randint(8, max);
+  }
+
+  const answer = formatPrimeFactors(n);
+
+  const solution =
+    `Divide ${n} repeatedly by prime numbers: ` +
+    `<strong>${n} = ${answer}</strong>.`;
+
+  return {
+    subtype: "prime",
+    prompt: `Write the prime factorization of ${n}.`,
+    display: [n],
+    answer,
+    answerType: "prime",
+    solution
+  };
+}
+
+function generateGcfQuestion() {
+  const nums = buildRelatedNumbers(
+    getCount(),
+    "gcf"
+  );
+
+  const answer = gcdMany(nums);
+
+  const factorizations = nums
+    .map((n) => {
+      return `${n} = ${formatPrimeFactors(n)}`;
+    })
+    .join("<br>");
+
+  const solution =
+    `${factorizations}<br>` +
+    `Use only the prime factors common to every number, ` +
+    `with the smallest exponent. Thus, ` +
+    `<strong>GCF = ${answer}</strong>.` +
+    continuousDivisionNote;
+
+  return {
+    subtype: "gcf",
+    prompt:
+      "Find the greatest common factor of the numbers.",
+    display: nums,
+    answer,
+    answerType: "number",
+    solution
+  };
+}
+
+function generateLcmQuestion() {
+  const nums = buildRelatedNumbers(
+    getCount(),
+    "lcm"
+  );
+
+  const answer = lcmMany(nums);
+
+  const factorizations = nums
+    .map((n) => {
+      return `${n} = ${formatPrimeFactors(n)}`;
+    })
+    .join("<br>");
+
+  const solution =
+    `${factorizations}<br>` +
+    `Use every needed prime factor with the greatest exponent. ` +
+    `Thus, <strong>LCM = ${answer}</strong>.` +
+    continuousDivisionNote;
+
+  return {
+    subtype: "lcm",
+    prompt:
+      "Find the least common multiple of the numbers.",
+    display: nums,
+    answer,
+    answerType: "number",
+    solution
+  };
+}
+
+function generateBothQuestion() {
+  const nums = buildRelatedNumbers(
+    getCount(),
+    choice(["gcf", "lcm"])
+  );
+
+  const g = gcdMany(nums);
+  const l = lcmMany(nums);
+  const answer = `${g}, ${l}`;
+
+  const factorizations = nums
+    .map((n) => {
+      return `${n} = ${formatPrimeFactors(n)}`;
+    })
+    .join("<br>");
+
+  const solution =
+    `${factorizations}<br>` +
+    `Shared minimum prime powers give ` +
+    `<strong>GCF = ${g}</strong>. ` +
+    `All maximum prime powers give ` +
+    `<strong>LCM = ${l}</strong>.` +
+    continuousDivisionNote;
+
+  return {
+    subtype: "both",
+    prompt:
+      "Find both values. Type your answer as: GCF, LCM",
+    display: nums,
+    answer,
+    answerType: "pair",
+    solution
+  };
+}
+
+function generateWordQuestion() {
+  const templates = [
+    "grouping",
+    "cycles",
+    "events",
+    "packaging",
+    "tiles"
+  ];
+
+  const type = choice(templates);
+
+  const continuousDivisionNote =
+    `<br><br>` +
+    `<strong>You can also use Continuous Division:</strong><br>` +
+    `Left Factors' Product [Common to All] = GCF;<br>` +
+    `Left Factors × Bottoms = LCM`;
+
+  if (type === "grouping") {
+    const nums = buildRelatedNumbers(2, "gcf");
+    const g = gcdMany(nums);
+
+    return {
+      subtype: "word-gcf",
+      prompt:
+        `A teacher has ${nums[0]} red cards and ` +
+        `${nums[1]} blue cards. She wants to make ` +
+        `the greatest possible number of identical sets ` +
+        `with no cards left over. How many sets can she make?`,
+      display: [],
+      answer: g,
+      answerType: "number",
+      solution:
+        `This is a greatest equal-grouping problem, ` +
+        `so use the GCF. GCF(${nums.join(", ")}) = ` +
+        `<strong>${g}</strong> sets.` +
+        continuousDivisionNote
+    };
+  }
+
+  if (type === "cycles") {
+    const nums = buildRelatedNumbers(2, "lcm")
+      .map((n) => Math.min(n, 30));
+
+    const l = lcmMany(nums);
+
+    return {
+      subtype: "word-lcm",
+      prompt:
+        `Two lights flash every ${nums[0]} seconds and ` +
+        `every ${nums[1]} seconds. If they flash together now, ` +
+        `after how many seconds will they flash together again?`,
+      display: [],
+      answer: l,
+      answerType: "number",
+      solution:
+        `The next simultaneous event occurs at the LCM. ` +
+        `LCM(${nums.join(", ")}) = ` +
+        `<strong>${l}</strong> seconds.` +
+        continuousDivisionNote
+    };
+  }
+
+  if (type === "events") {
+    const a = choice([
+      4,
+      6,
+      8,
+      10,
+      12
+    ]);
+
+    const b = choice([
+      6,
+      9,
+      12,
+      15,
+      18
+    ]);
+
+    const l = lcm(a, b);
+
+    return {
+      subtype: "word-lcm",
+      prompt:
+        `Club A meets every ${a} days and Club B meets ` +
+        `every ${b} days. They meet today. In how many days ` +
+        `will both clubs meet on the same day again?`,
+      display: [],
+      answer: l,
+      answerType: "number",
+      solution:
+        `Repeated schedules require the LCM. ` +
+        `LCM(${a}, ${b}) = ` +
+        `<strong>${l}</strong> days.` +
+        continuousDivisionNote
+    };
+  }
+
+  if (type === "packaging") {
+    const nums = buildRelatedNumbers(2, "gcf");
+    const g = gcdMany(nums);
+
+    return {
+      subtype: "word-gcf",
+      prompt:
+        `A shop has ${nums[0]} pencils and ` +
+        `${nums[1]} erasers. It will prepare the greatest ` +
+        `possible number of identical prize packs using all items. ` +
+        `How many prize packs can be made?`,
+      display: [],
+      answer: g,
+      answerType: "number",
+      solution:
+        `The packs must be identical and use everything, ` +
+        `so use the GCF. GCF(${nums.join(", ")}) = ` +
+        `<strong>${g}</strong> packs.` +
+        continuousDivisionNote
+    };
+  }
+
+  const width = choice([
+    12,
+    18,
+    24,
+    30
+  ]);
+
+  const length = choice([
+    24,
+    36,
+    48,
+    60
+  ]);
+
+  const g = gcd(width, length);
+
+  return {
+    subtype: "word-gcf",
+    prompt:
+      `A rectangular floor is ${width} m by ${length} m. ` +
+      `What is the greatest possible side length of identical ` +
+      `square tiles that cover it exactly?`,
+    display: [],
+    answer: g,
+    answerType: "number",
+    solution:
+      `The largest square side must divide both dimensions. ` +
+      `GCF(${width}, ${length}) = ` +
+      `<strong>${g} m</strong>.` +
+      continuousDivisionNote
+  };
+}
+
+
+function createChoices(q) {
+  const correct = normalizeAnswer(
+    q.answer,
+    q.answerType
+  );
+
+  let distractors = [];
+
+  if (q.answerType === "yesno") {
+    return shuffle([
+      "yes",
+      "no"
+    ]);
+  }
+
+  if (q.answerType === "number") {
+    const n = Number(q.answer);
+
+    const candidates = [
+      n + 1,
+      Math.max(1, n - 1),
+      n * 2,
+      Math.max(1, Math.floor(n / 2)),
+      n + randint(2, 7),
+      Math.max(1, n - randint(2, 7))
+    ];
+
+    distractors = [
+      ...new Set(
+        candidates.filter((x) => x !== n)
+      )
+    ]
+      .slice(0, 3)
+      .map(String);
+  } else if (q.answerType === "pair") {
+    const [g, l] = String(q.answer)
+      .split(",")
+      .map((x) => Number(x.trim()));
+
+    distractors = [
+      `${l}, ${g}`,
+      `${g + 1}, ${l}`,
+      `${g}, ${Math.max(g, l - g)}`,
+      `${Math.max(1, g - 1)}, ${l + g}`
+    ];
+  } else if (q.answerType === "prime") {
+    const n = q.display[0];
+
+    distractors = [
+      String(n),
+      primeFactors(n).join(" + "),
+      `${primeFactors(n)[0]} × ${
+        Math.max(
+          2,
+          Math.floor(
+            n / primeFactors(n)[0]
+          ) + 1
+        )
+      }`,
+      formatPrimeFactors(n) + " × 1"
+    ];
+  } else if (q.answerType === "list") {
+    const arr = String(q.answer)
+      .split(",")
+      .map((x) => x.trim());
+
+    distractors = [
+      arr.slice(0, -1).join(", "),
+      [
+        ...arr,
+        String(
+          Number(arr[arr.length - 1]) + 1
+        )
+      ].join(", "),
+      arr
+        .filter((_, i) => i % 2 === 0)
+        .join(", "),
+      arr.slice(1).join(", ")
+    ];
+  }
+
+  const unique = [];
+
+  for (const item of distractors) {
+    if (
+      normalizeAnswer(
+        item,
+        q.answerType
+      ) !== correct &&
+      !unique.includes(item)
+    ) {
+      unique.push(item);
+    }
+  }
+
+  while (unique.length < 3) {
+    unique.push(
+      String(randint(2, 50))
+    );
+  }
+
+  return shuffle([
+    String(q.answer),
+    ...unique.slice(0, 3)
+  ]);
+}
+
+function normalizeAnswer(value, type) {
+  const raw = String(value)
+    .trim()
+    .toLowerCase();
+
+  if (type === "number") {
+    const match = raw
+      .replace(/,/g, "")
+      .match(/-?\d+(\.\d+)?/);
+
+    return match
+      ? String(Number(match[0]))
+      : raw;
+  }
+
+  if (type === "yesno") {
+    if (
+      ["yes", "y", "oo"].includes(raw)
+    ) {
+      return "yes";
+    }
+
+    if (
+      ["no", "n", "hindi"].includes(raw)
+    ) {
+      return "no";
+    }
+
+    return raw;
+  }
+
+  if (type === "list") {
+    const nums = raw.match(/\d+/g) || [];
+
+    return nums
+      .map(Number)
+      .sort((a, b) => a - b)
+      .join(",");
+  }
+
+  if (type === "pair") {
+    const nums = raw.match(/\d+/g) || [];
+
+    return nums
+      .slice(0, 2)
+      .map(Number)
+      .join(",");
+  }
+
+  if (type === "prime") {
+    const cleaned = raw
+      .replace(/\s/g, "")
+      .replace(/[·*x]/g, "×")
+      .replace(/\^/g, "^");
+
+    const expanded = [];
+
+    const parts = cleaned
+      .split("×")
+      .filter(Boolean);
+
+    for (const part of parts) {
+      const [
+        baseRaw,
+        exponentRaw
+      ] = part.split("^");
+
+      const base = Number(baseRaw);
+
+      const exponent =
+        exponentRaw
+          ? Number(exponentRaw)
+          : 1;
+
+      if (
+        !Number.isFinite(base) ||
+        !Number.isFinite(exponent)
+      ) {
+        return cleaned;
+      }
+
+      for (
+        let i = 0;
+        i < exponent;
+        i++
+      ) {
+        expanded.push(base);
+      }
+    }
+
+    return expanded
+      .sort((a, b) => a - b)
+      .join("×");
+  }
+
+  return raw.replace(/\s+/g, " ");
+}
+
+function isCorrect(userAnswer, q) {
+  return (
+    normalizeAnswer(
+      userAnswer,
+      q.answerType
+    ) ===
+    normalizeAnswer(
+      q.answer,
+      q.answerType
+    )
+  );
+}
+
+function setSegmented(groupId, value, stateKey) {
+  const group = document.getElementById(groupId);
+
+  if (!group) {
+    console.error(`Segmented group not found: ${groupId}`);
+    return;
+  }
+
+  // Apply the default value immediately when the app loads.
+  state[stateKey] = value;
+
+  group.querySelectorAll(".segment").forEach((button) => {
+    button.classList.toggle(
+      "active",
+      button.dataset.value === value
+    );
+  });
+
+  group.addEventListener("click", (event) => {
+    const button = event.target.closest(".segment");
+
+    if (!button || !group.contains(button)) {
+      return;
+    }
+
+    group.querySelectorAll(".segment").forEach((item) => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    state[stateKey] = button.dataset.value;
+
+    if (stateKey === "timerMode") {
+      updateTimerSettings();
+    }
+
+    if (
+      stateKey === "answerStyle" &&
+      !$("#gameScreen").classList.contains("hidden") &&
+      state.currentQuestion
+    ) {
+      state.selectedChoice = null;
+      renderAnswerArea();
+    }
+  });
+}
+
+function updateTimerSettings() {
+  const box = $("#timerSettings");
+
+  if (
+    state.timerMode === "untimed"
+  ) {
+    box.classList.add("hidden");
+    return;
+  }
+
+  box.classList.remove("hidden");
+
+  $("#timerLabel").textContent =
+    state.timerMode === "global"
+      ? "Round time"
+      : "Time per question";
+
+  $("#minutesInput").value =
+    state.timerMode === "global"
+      ? 5
+      : 1;
+
+  $("#secondsInput").value =
+    state.timerMode === "global"
+      ? 0
+      : 30;
+}
+
+function updateSelectedCount() {
+  const count =
+    state.selectedModes.size;
+
+  $("#selectedCount").textContent =
+    `${count} selected`;
+
+  $("#startBtn").disabled =
+    count === 0;
+}
+
+$$(".mode-card").forEach((card) => {
+  card.addEventListener("click", () => {
+    const mode = card.dataset.mode;
+
+    card.classList.toggle("active");
+
+    if (
+      card.classList.contains("active")
+    ) {
+      state.selectedModes.add(mode);
+    } else {
+      state.selectedModes.delete(mode);
+    }
+
+    updateSelectedCount();
+  });
+});
+
+$("#selectAllBtn").addEventListener(
+  "click",
+  () => {
+    $$(".mode-card").forEach((card) => {
+      card.classList.add("active");
+      state.selectedModes.add(
+        card.dataset.mode
+      );
+    });
+
+    updateSelectedCount();
+  }
+);
+
+$("#clearAllBtn").addEventListener(
+  "click",
+  () => {
+    $$(".mode-card").forEach((card) => {
+      card.classList.remove("active");
+    });
+
+    state.selectedModes.clear();
+    updateSelectedCount();
+  }
+);
+
+setSegmented(
+  "answerStyleGroup",
+  "choice",
+  "answerStyle"
+);
+
+setSegmented(
+  "timerModeGroup",
+  "untimed",
+  "timerMode"
+);
+
+setSegmented(
+  "solutionModeGroup",
+  "after",
+  "solutionMode"
+);
+
+setSegmented(
+  "rangeGroup",
+  "medium",
+  "range"
+);
+
+$("#startBtn").addEventListener(
+  "click",
+  startGame
+);
+
+$("#checkBtn").addEventListener(
+  "click",
+  checkAnswer
+);
+
+$("#nextBtn").addEventListener(
+  "click",
+  nextQuestion
+);
+
+$("#showSolutionBtn").addEventListener(
+  "click",
+  showSolution
+);
+
+$("#skipBtn").addEventListener(
+  "click",
+  skipQuestion
+);
+
+$("#quitBtn").addEventListener(
+  "click",
+  () => endGame("quit")
+);
+
+$("#playAgainBtn").addEventListener(
+  "click",
+  () => {
+    $("#resultModal")
+      .classList
+      .add("hidden");
+
+    startGame();
+  }
+);
+
+$("#backSetupBtn").addEventListener(
+  "click",
+  () => {
+    $("#resultModal")
+      .classList
+      .add("hidden");
+
+    $("#gameScreen")
+      .classList
+      .add("hidden");
+
+    $("#setupScreen")
+      .classList
+      .remove("hidden");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+);
+
+$("#answerInput").addEventListener(
+  "keydown",
+  (e) => {
+    if (e.key === "Enter") {
+      if (
+        !$("#nextBtn")
+          .classList
+          .contains("hidden")
+      ) {
+        nextQuestion();
+      } else {
+        checkAnswer();
+      }
+    }
+  }
+);
+
+function readSettings() {
+  state.difficulty =
+    $("#difficulty").value;
+
+  state.numberCount =
+    $("#numberCount").value;
+
+  const qc =
+    $("#questionCount").value;
+
+  state.questionCount =
+    qc === "unli"
+      ? Infinity
+      : Number(qc);
+
+  const minutes = Math.max(
+    0,
+    Number(
+      $("#minutesInput").value
+    ) || 0
+  );
+
+  const seconds = Math.min(
+    59,
+    Math.max(
+      0,
+      Number(
+        $("#secondsInput").value
+      ) || 0
+    )
+  );
+
+  state.timeRemaining =
+    minutes * 60 + seconds;
+
+  if (
+    state.timerMode !== "untimed" &&
+    state.timeRemaining <= 0
+  ) {
+    state.timeRemaining = 60;
+  }
+}
+
+function resetRound() {
+  clearInterval(state.timerId);
+
+  state.currentQuestion = null;
+  state.questionNumber = 0;
+  state.score = 0;
+  state.correct = 0;
+  state.wrong = 0;
+  state.answered = 0;
+  state.streak = 0;
+  state.bestStreak = 0;
+  state.consecutiveErrors = 0;
+  state.selectedChoice = null;
+  state.locked = false;
+  state.attempt = 1;
+  state.history = [];
+  state.roundEnded = false;
+}
+
+function startGame() {
+  if (
+    state.selectedModes.size === 0
+  ) {
+    return;
+  }
+
+  readSettings();
+  resetRound();
+
+  $("#setupScreen")
+    .classList
+    .add("hidden");
+
+  $("#gameScreen")
+    .classList
+    .remove("hidden");
+
+  $("#resultModal")
+    .classList
+    .add("hidden");
+
+  updateHud();
+
+  if (
+    state.timerMode === "global"
+  ) {
+    startTimer(
+      state.timeRemaining
+    );
+  }
+
+  nextQuestion();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+function nextQuestion() {
+  if (state.roundEnded) {
+    return;
+  }
+
+  if (
+    state.questionCount !== Infinity &&
+    state.questionNumber >=
+      state.questionCount
+  ) {
+    endGame("complete");
+    return;
+  }
+
+  clearQuestionTimer();
+
+  state.questionNumber++;
+  state.currentQuestion =
+    generateQuestion();
+
+  state.locked = false;
+  state.selectedChoice = null;
+  state.attempt = 1;
+
+  $("#feedback").className =
+    "feedback hidden";
+
+  $("#solutionBox")
+    .classList
+    .add("hidden");
+
+  $("#nextBtn")
+    .classList
+    .add("hidden");
+
+  $("#checkBtn")
+    .classList
+    .remove("hidden");
+
+  $("#showSolutionBtn")
+    .classList
+    .remove("hidden");
+
+  $("#attemptBadge").textContent =
+    "First attempt";
+
+  renderQuestion();
+  updateHud();
+
+  if (
+    state.timerMode ===
+    "perQuestion"
+  ) {
+    const minutes = Math.max(
+      0,
+      Number(
+        $("#minutesInput").value
+      ) || 0
+    );
+
+    const seconds = Math.min(
+      59,
+      Math.max(
+        0,
+        Number(
+          $("#secondsInput").value
+        ) || 0
+      )
+    );
+
+    startTimer(
+      Math.max(
+        1,
+        minutes * 60 + seconds
+      )
+    );
+  }
+
+  setTimeout(() => {
+    if (
+      state.answerStyle === "input"
+    ) {
+      $("#answerInput").focus();
+    }
+  }, 50);
+}
+
+function renderQuestion() {
+  const q =
+    state.currentQuestion;
+
+  $("#hudMode").textContent =
+    modeNames[q.mode];
+
+  $("#questionType").textContent =
+    `NUMBER THEORY · ${
+      modeNames[q.mode].toUpperCase()
+    }`;
+
+  $("#prompt").textContent =
+    q.prompt;
+
+  const numberDisplay =
+    $("#numberDisplay");
+
+  numberDisplay.innerHTML = "";
+
+  q.display.forEach((n) => {
+    const chip =
+      document.createElement("div");
+
+    chip.className =
+      "number-chip";
+
+    chip.textContent = n;
+
+    numberDisplay.appendChild(chip);
+  });
+
+  numberDisplay.classList.toggle(
+    "hidden",
+    q.display.length === 0
+  );
+
+  renderAnswerArea();
+}
+
+function renderAnswerArea() {
+  const input =
+    $("#answerInput");
+
+  const choices =
+    $("#choices");
+
+  if (
+    state.answerStyle === "input"
+  ) {
+    input.classList.remove("hidden");
+    choices.classList.add("hidden");
+
+    input.value = "";
+    input.disabled = state.locked;
+
+    input.placeholder =
+      state.currentQuestion
+        ?.answerType === "pair"
+        ? "Example: 6, 72"
+        : state.currentQuestion
+              ?.answerType === "prime"
+          ? "Example: 2^2 × 3"
+          : "Type your answer";
+  } else {
+    input.classList.add("hidden");
+    choices.classList.remove("hidden");
+
+    choices.innerHTML = "";
+
+    state.currentQuestion
+      .choices
+      .forEach((option) => {
+        const btn =
+          document.createElement(
+            "button"
+          );
+
+        btn.type = "button";
+        btn.className =
+          "choice-btn";
+
+        btn.textContent =
+          option;
+
+        btn.disabled =
+          state.locked;
+
+        btn.addEventListener(
+          "click",
+          () => {
+            if (state.locked) {
+              return;
+            }
+
+            $$(".choice-btn")
+              .forEach((b) => {
+                b.classList.remove(
+                  "selected"
+                );
+              });
+
+            btn.classList.add(
+              "selected"
+            );
+
+            state.selectedChoice =
+              option;
+          }
+        );
+
+        choices.appendChild(btn);
+      });
+  }
+}
+
+function getUserAnswer() {
+  return state.answerStyle === "input"
+    ? $("#answerInput").value
+    : state.selectedChoice;
+}
+
+function checkAnswer() {
+  if (
+    state.locked ||
+    !state.currentQuestion
+  ) {
+    return;
+  }
+
+  const userAnswer =
+    getUserAnswer();
+
+  if (
+    userAnswer === null ||
+    String(userAnswer).trim() === ""
+  ) {
+    showFeedback(
+      "wrong",
+      "Kulang ang sagot.",
+      "Enter or select an answer first."
+    );
+
+    return;
+  }
+
+  state.locked = true;
+  clearQuestionTimer();
+
+  const correct = isCorrect(
+    userAnswer,
+    state.currentQuestion
+  );
+
+  state.answered++;
+
+  if (correct) {
+    state.correct++;
+
+    state.score +=
+      state.attempt === 1
+        ? 10
+        : 5;
+
+    state.streak++;
+
+    state.bestStreak =
+      Math.max(
+        state.bestStreak,
+        state.streak
+      );
+
+    state.consecutiveErrors = 0;
+
+    showFeedback(
+      "correct",
+      choice([
+        "Tama!",
+        "Solid!",
+        "Hulagpos!",
+        "Ayos!"
+      ]),
+      `Correct answer: ${
+        state.currentQuestion.answer
+      }.`
+    );
+  } else {
+    state.wrong++;
+    state.streak = 0;
+    state.consecutiveErrors++;
+
+    showFeedback(
+      "wrong",
+      state.consecutiveErrors >= 2
+        ? "Game over."
+        : "Mali—ingat!",
+      `Your answer: ${userAnswer}. ` +
+      `Correct answer: ${
+        state.currentQuestion.answer
+      }.`
+    );
+  }
+
+  state.history.push({
+    prompt:
+      state.currentQuestion.prompt,
+    numbers:
+      state.currentQuestion.display,
+    userAnswer,
+    answer:
+      state.currentQuestion.answer,
+    correct,
+    solution:
+      state.currentQuestion.solution
+  });
+
+  if (
+    state.solutionMode === "after"
+  ) {
+    $("#solutionBox").innerHTML =
+      state.currentQuestion.solution;
+
+    $("#solutionBox")
+      .classList
+      .remove("hidden");
+  }
+
+  lockQuestionControls();
+  updateHud();
+
+  if (
+    !correct &&
+    state.consecutiveErrors >= 2
+  ) {
+    setTimeout(() => {
+      endGame("errors");
+    }, 550);
+
+    return;
+  }
+
+  $("#checkBtn")
+    .classList
+    .add("hidden");
+
+  $("#showSolutionBtn")
+    .classList
+    .add("hidden");
+
+  $("#nextBtn")
+    .classList
+    .remove("hidden");
+
+  $("#nextBtn").textContent =
+    state.questionCount !== Infinity &&
+    state.questionNumber >=
+      state.questionCount
+      ? "Finish round"
+      : "Next question";
+}
+
+function lockQuestionControls() {
+  $("#answerInput").disabled = true;
+
+  $$(".choice-btn").forEach((b) => {
+    b.disabled = true;
+  });
+}
+
+function showFeedback(
+  type,
+  title,
+  text
+) {
+  const box =
+    $("#feedback");
+
+  box.className =
+    `feedback ${type}`;
+
+  $("#feedbackTitle").textContent =
+    title;
+
+  $("#feedbackText").textContent =
+    text;
+}
+
+function showSolution() {
+  if (state.locked) {
+    return;
+  }
+
+  state.locked = true;
+  clearQuestionTimer();
+
+  state.answered++;
+  state.wrong++;
+  state.streak = 0;
+  state.consecutiveErrors++;
+
+  showFeedback(
+    "wrong",
+    "Solution revealed.",
+    `Correct answer: ${
+      state.currentQuestion.answer
+    }. This counts as an incorrect attempt.`
+  );
+
+  $("#solutionBox").innerHTML =
+    state.currentQuestion.solution;
+
+  $("#solutionBox")
+    .classList
+    .remove("hidden");
+
+  state.history.push({
+    prompt:
+      state.currentQuestion.prompt,
+    numbers:
+      state.currentQuestion.display,
+    userAnswer:
+      "Solution shown",
+    answer:
+      state.currentQuestion.answer,
+    correct: false,
+    solution:
+      state.currentQuestion.solution
+  });
+
+  lockQuestionControls();
+  updateHud();
+
+  $("#checkBtn")
+    .classList
+    .add("hidden");
+
+  $("#showSolutionBtn")
+    .classList
+    .add("hidden");
+
+  if (
+    state.consecutiveErrors >= 2
+  ) {
+    setTimeout(() => {
+      endGame("errors");
+    }, 550);
+  } else {
+    $("#nextBtn")
+      .classList
+      .remove("hidden");
+  }
+}
+
+function skipQuestion() {
+  if (
+    state.locked ||
+    state.roundEnded
+  ) {
+    return;
+  }
+
+  state.locked = true;
+  clearQuestionTimer();
+
+  state.answered++;
+  state.wrong++;
+  state.streak = 0;
+  state.consecutiveErrors++;
+
+  state.history.push({
+    prompt:
+      state.currentQuestion.prompt,
+    numbers:
+      state.currentQuestion.display,
+    userAnswer: "Skipped",
+    answer:
+      state.currentQuestion.answer,
+    correct: false,
+    solution:
+      state.currentQuestion.solution
+  });
+
+  showFeedback(
+    "wrong",
+    "Skipped.",
+    `Correct answer: ${
+      state.currentQuestion.answer
+    }.`
+  );
+
+  if (
+    state.solutionMode === "after"
+  ) {
+    $("#solutionBox").innerHTML =
+      state.currentQuestion.solution;
+
+    $("#solutionBox")
+      .classList
+      .remove("hidden");
+  }
+
+  lockQuestionControls();
+  updateHud();
+
+  if (
+    state.consecutiveErrors >= 2
+  ) {
+    setTimeout(() => {
+      endGame("errors");
+    }, 550);
+  } else {
+    $("#checkBtn")
+      .classList
+      .add("hidden");
+
+    $("#showSolutionBtn")
+      .classList
+      .add("hidden");
+
+    $("#nextBtn")
+      .classList
+      .remove("hidden");
+  }
+}
+
+function startTimer(seconds) {
+  clearInterval(state.timerId);
+
+  state.timeRemaining = seconds;
+
+  updateTimeDisplay();
+
+  state.timerId = setInterval(
+    () => {
+      state.timeRemaining--;
+      updateTimeDisplay();
+
+      if (
+        state.timeRemaining <= 0
+      ) {
+        clearInterval(
+          state.timerId
+        );
+
+        if (
+          state.timerMode ===
+          "global"
+        ) {
+          endGame("time");
+        } else {
+          handleQuestionTimeout();
+        }
+      }
+    },
+    1000
+  );
+}
+
+function handleQuestionTimeout() {
+  if (
+    state.locked ||
+    state.roundEnded
+  ) {
+    return;
+  }
+
+  state.locked = true;
+
+  state.answered++;
+  state.wrong++;
+  state.streak = 0;
+  state.consecutiveErrors++;
+
+  state.history.push({
+    prompt:
+      state.currentQuestion.prompt,
+    numbers:
+      state.currentQuestion.display,
+    userAnswer:
+      "Time expired",
+    answer:
+      state.currentQuestion.answer,
+    correct: false,
+    solution:
+      state.currentQuestion.solution
+  });
+
+  showFeedback(
+    "wrong",
+    "Time's up!",
+    `Correct answer: ${
+      state.currentQuestion.answer
+    }.`
+  );
+
+  if (
+    state.solutionMode === "after"
+  ) {
+    $("#solutionBox").innerHTML =
+      state.currentQuestion.solution;
+
+    $("#solutionBox")
+      .classList
+      .remove("hidden");
+  }
+
+  lockQuestionControls();
+  updateHud();
+
+  if (
+    state.consecutiveErrors >= 2
+  ) {
+    setTimeout(() => {
+      endGame("errors");
+    }, 550);
+  } else {
+    $("#checkBtn")
+      .classList
+      .add("hidden");
+
+    $("#showSolutionBtn")
+      .classList
+      .add("hidden");
+
+    $("#nextBtn")
+      .classList
+      .remove("hidden");
+  }
+}
+
+function clearQuestionTimer() {
+  if (
+    state.timerMode ===
+    "perQuestion"
+  ) {
+    clearInterval(
+      state.timerId
+    );
+  }
+}
+
+function updateTimeDisplay() {
+  if (
+    state.timerMode === "untimed"
+  ) {
+    $("#hudTime").textContent = "—";
+    return;
+  }
+
+  const min = Math.floor(
+    state.timeRemaining / 60
+  );
+
+  const sec =
+    state.timeRemaining % 60;
+
+  $("#hudTime").textContent =
+    `${String(min).padStart(2, "0")}:` +
+    `${String(sec).padStart(2, "0")}`;
+
+  $("#hudTime").classList.toggle(
+    "red",
+    state.timeRemaining <= 10
+  );
+}
+
+function updateHud() {
+  $("#hudQuestion").textContent =
+    state.questionCount === Infinity
+      ? `${state.questionNumber} / ∞`
+      : `${Math.max(
+          1,
+          state.questionNumber
+        )} / ${state.questionCount}`;
+
+  $("#hudScore").textContent =
+    state.score;
+
+  $("#hudStreak").textContent =
+    state.streak;
+
+  $("#attemptBadge").textContent =
+    state.attempt === 1
+      ? "First attempt"
+      : "Second attempt";
+
+  const progress =
+    state.questionCount === Infinity
+      ? 0
+      : Math.min(
+          100,
+          (
+            state.questionNumber /
+            state.questionCount
+          ) * 100
+        );
+
+  $("#progressFill").style.width =
+    `${progress}%`;
+
+  if (
+    state.timerMode === "untimed"
+  ) {
+    $("#hudTime").textContent = "—";
+  }
+}
+
+function endGame(reason) {
+  if (state.roundEnded) {
+    return;
+  }
+
+  state.roundEnded = true;
+
+  clearInterval(state.timerId);
+
+  const accuracy =
+    state.answered
+      ? Math.round(
+          (
+            state.correct /
+            state.answered
+          ) * 100
+        )
+      : 0;
+
+  let title =
+    "Bakbakan complete!";
+
+  let message =
+    "Round finished. Review your result and attack the weak spots.";
+
+  let icon = "★";
+
+  if (reason === "errors") {
+    title =
+      "Two strikes. Game over.";
+
+    message =
+      "Two consecutive errors ended the round. Reset, review, and try again.";
+
+    icon = "×";
+  } else if (reason === "time") {
+    title = "Time is up!";
+
+    message =
+      "The round timer expired.";
+
+    icon = "⌛";
+  } else if (reason === "quit") {
+    title = "Round ended.";
+
+    message =
+      "You left the round early.";
+
+    icon = "■";
+  }
+
+  $("#modalIcon").textContent =
+    icon;
+
+  $("#resultTitle").textContent =
+    title;
+
+  $("#resultMessage").textContent =
+    message;
+
+  $("#sumScore").textContent =
+    state.score;
+
+  $("#sumAccuracy").textContent =
+    `${accuracy}%`;
+
+  $("#sumStreak").textContent =
+    state.bestStreak;
+
+  $("#sumAnswered").textContent =
+    state.answered;
+
+  const summary =
+    $("#finalSolutionSummary");
+
+  if (
+    state.solutionMode === "end" &&
+    state.history.length
+  ) {
+    summary.innerHTML =
+      `<strong>Last problem review</strong><br>` +
+      `${
+        state.history[
+          state.history.length - 1
+        ].solution
+      }`;
+
+    summary.classList.remove(
+      "hidden"
+    );
+  } else {
+    summary.classList.add(
+      "hidden"
+    );
+  }
+
+  $("#resultModal")
+    .classList
+    .remove("hidden");
+}
+
+updateSelectedCount();
+
+  </script>
+</body>
+</html>
